@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Openttnav : OpenTTD dans le navigateur</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #2f6f3e; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.55; }
+    h1 { margin-bottom: .25rem; }
+    .sub { margin-top: 0; opacity: .75; }
+    a.play { display: inline-block; margin: 1.5rem 0; padding: .8rem 1.6rem; background: var(--accent); color: #fff; border-radius: .4rem; text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+    a.play:hover { filter: brightness(1.15); }
+    ul { padding-left: 1.2rem; }
+    footer { margin-top: 2.5rem; font-size: .85rem; opacity: .75; }
+  </style>
+</head>
+<body>
+  <h1>Openttnav</h1>
+  <p class="sub">OpenTTD @OPENTTD_VERSION@, compilé en WebAssembly, jouable directement dans le navigateur.</p>
+
+  <a class="play" href="openttd.html">Jouer</a>
+
+  <ul>
+    <li>Le premier chargement télécharge environ 30 Mo, ensuite le navigateur les garde en cache.</li>
+    <li>Les parties sauvegardées restent dans votre navigateur (stockage local). Vider les données du site les efface.</li>
+    <li>Le son fonctionne après un premier clic dans le jeu. La musique n'est pas encore disponible.</li>
+    <li>Fonctionne mieux sur ordinateur, avec souris et clavier.</li>
+  </ul>
+
+  <footer>
+    <p>
+      <a href="https://www.openttd.org/">OpenTTD</a> est un logiciel libre sous licence
+      <a href="COPYING.md">GNU GPL v2</a>. Code source utilisé :
+      <a href="https://github.com/OpenTTD/OpenTTD/tree/@OPENTTD_VERSION@">OpenTTD @OPENTTD_VERSION@</a>
+      et <a href="https://github.com/pietrzakloic-cyber/Openttnav">les scripts de ce site</a>.
+    </p>
+    <p>
+      Graphismes <a href="https://github.com/OpenTTD/OpenGFX">OpenGFX</a> (GPL v2),
+      sons <a href="https://github.com/OpenTTD/OpenSFX">OpenSFX</a> (CC BY-SA 3.0),
+      musique <a href="https://github.com/OpenTTD/OpenMSX">OpenMSX</a> (GPL v2).
+      Aucun fichier du jeu original Transport Tycoon n'est utilisé.
+      Ce site n'est pas affilié à l'équipe OpenTTD.
+    </p>
+  </footer>
+</body>
+</html>

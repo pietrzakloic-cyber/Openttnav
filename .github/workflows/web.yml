@@ -1,0 +1,70 @@
+name: Build web version
+
+# Builds OpenTTD to WebAssembly on every push and pull request.
+# On the main branch, the result is published to GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      # Same Emscripten version that OpenTTD itself tests with (os/emscripten/Dockerfile).
+      image: emscripten/emsdk:3.1.57
+    env:
+      OPENTTD_VERSION: "15.3"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install a modern C++ compiler for the host tools
+        run: |
+          apt-get update
+          apt-get install -y gcc-12 g++-12
+          update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100
+          update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 100
+
+      - name: Cache Emscripten libraries
+        uses: actions/cache@v4
+        with:
+          path: /emsdk/upstream/emscripten/cache
+          key: emsdk-3.1.57-${{ env.OPENTTD_VERSION }}
+
+      - name: Build
+        run: scripts/build.sh
+
+      - name: Upload playable build (download it from the run's summary page)
+        uses: actions/upload-artifact@v4
+        with:
+          name: openttd-web
+          path: dist/
+
+      - name: Prepare GitHub Pages upload
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
