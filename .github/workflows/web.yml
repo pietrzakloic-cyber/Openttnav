@@ -1,12 +1,10 @@
 name: Build web version
 
-# Builds OpenTTD to WebAssembly on every push and pull request.
-# On the main branch, the result is published to GitHub Pages.
+# Builds OpenTTD to WebAssembly on every push.
+# On the main branch, the result is also published to GitHub Pages.
 
 on:
   push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
