@@ -42,7 +42,7 @@ python3 -m http.server -d dist
 
 Le script :
 1. télécharge OpenTTD à la version fixée (`OPENTTD_VERSION`, 15.3 par défaut) ;
-2. remplace `os/emscripten/pre.js` par [`web/pre.js`](web/pre.js) (seule différence : le son est activé) ;
+2. remplace `os/emscripten/pre.js` par [`web/pre.js`](web/pre.js) (le son est activé et le jeu démarre en français), et ajoute le fichier de langue française ;
 3. télécharge OpenGFX, OpenSFX et OpenMSX ([`scripts/fetch-assets.sh`](scripts/fetch-assets.sh)) ;
 4. compile les outils natifs, puis le jeu en WebAssembly ;
 5. assemble le site dans `dist/` avec la page d'accueil [`web/index.html`](web/index.html).
@@ -50,7 +50,7 @@ Le script :
 ## Feuille de route
 
 1. **Prototype jouable** (cette étape) : le vrai OpenTTD compilé pour le web, graphismes et sons libres, sauvegardes dans le navigateur, publication automatique.
-2. **Confort** : page d'accueil soignée, écran de chargement, réglages par défaut adaptés au web (langue française, taille de l'interface).
+2. **Confort** : page d'accueil soignée, écran de chargement, réglages par défaut adaptés au web (taille de l'interface).
 3. **Musique** : jouer les fichiers MIDI d'OpenMSX via un synthétiseur JavaScript.
 4. **Sauvegardes** : export et import de fichiers de sauvegarde depuis l'ordinateur.
 5. **Multijoueur** : un serveur OpenTTD avec un relais WebSocket, pour jouer à plusieurs depuis le navigateur.

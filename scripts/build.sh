@@ -25,6 +25,10 @@ SRC="$WORK/OpenTTD"
 
 # 2. Apply our small web changes on top (see web/pre.js and patches/).
 cp "$ROOT/web/pre.js" "$SRC/os/emscripten/pre.js"
+# Upstream only packs English; also pack French (the default, see web/pre.js).
+if ! grep -q "french.lng" "$SRC/CMakeLists.txt"; then
+    sed -i 's|^\(.*\)english\.lng@/lang/english\.lng\(.*\)$|&\n\1french.lng@/lang/french.lng\2|' "$SRC/CMakeLists.txt"
+fi
 
 # 3. OpenTTD ships an Emscripten port of liblzma (needed for savegames).
 EMSCRIPTEN_ROOT="$(dirname "$(command -v emcc)")"

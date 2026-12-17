@@ -22,6 +22,10 @@ Module['websocket'] = { url: function(host, port, proto) {
 } };
 
 Module.preRun.push(function() {
+    /* Openttnav: start in French. Once the player picks another language in
+     * the game options, it is saved in openttd.cfg and wins over this. */
+    ENV.LANG = 'fr_FR.UTF-8';
+
     personal_dir = '/home/web_user/.openttd';
     content_download_dir = personal_dir + '/content_download'
 
