@@ -23,8 +23,9 @@ fetch multiverse/o/openttd-opensfx/openttd-opensfx_1.0.3-3_all.deb
 fetch universe/o/openttd-openmsx/openttd-openmsx_0.4.2-1_all.deb
 
 BASESET="$TMP/usr/share/games/openttd/baseset"
-# Debian links the docs to /usr/share/doc; drop those dangling links.
-find "$BASESET" -xtype l -delete
+# Debian replaces some doc files (readme, changelog, license) with links to
+# /usr/share/doc; drop every link, the game only needs the real data files.
+find "$BASESET" -type l -delete
 mkdir -p "$OUT"
 cp -r "$TMP/usr/share/games/openttd/baseset/." "$OUT/"
 ls "$OUT"
